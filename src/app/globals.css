@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff8f0;
+  --foreground: #3a2b3d;
+
+  /* warm ink + soft neutral surface (mapped from old plum-* names) */
+  --color-plum-50: #fbf1e9;
+  --color-plum-100: #fbd9ce;
+  --color-plum-300: #d98a86;
+  --color-plum-500: #7a4a63;
+  --color-plum-700: #55324a;
+  --color-plum-900: #3a2b3d;
+
+  /* bold coral CTA (mapped from old berry-* names) */
+  --color-berry-400: #ff8a73;
+  --color-berry-500: #f16a52;
+  --color-berry-600: #e8583f;
+
+  /* lemon/mustard accent (mapped from old gold-* names) */
+  --color-gold-300: #fef3b0;
+  --color-gold-500: #f5c451;
+  --color-gold-700: #b8860b;
+
+  /* semantic success (confirmation states only — not a decorative accent) */
+  --color-emerald-500: #6fae7c;
+  --color-emerald-700: #3f7a4e;
+
+  /* the four core accent hues — orange/pink/blue/gold, used consistently */
+  --color-blush: #f7e1e6;
+  --color-peach: #ffd6a5;
+  --color-pink: #f9c9d6;
+  --color-pink-deep: #d6537e;
+  --color-sky: #dce6f7;
+  --color-sky-deep: #3e6fa8;
+
+  --color-ivory: #fff8f0;
+  --color-ink: #3a2b3d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-plum-50: var(--color-plum-50);
+  --color-plum-100: var(--color-plum-100);
+  --color-plum-300: var(--color-plum-300);
+  --color-plum-500: var(--color-plum-500);
+  --color-plum-700: var(--color-plum-700);
+  --color-plum-900: var(--color-plum-900);
+
+  --color-berry-400: var(--color-berry-400);
+  --color-berry-500: var(--color-berry-500);
+  --color-berry-600: var(--color-berry-600);
+
+  --color-gold-300: var(--color-gold-300);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-700: var(--color-gold-700);
+
+  --color-emerald-500: var(--color-emerald-500);
+  --color-emerald-700: var(--color-emerald-700);
+
+  --color-blush: var(--color-blush);
+  --color-peach: var(--color-peach);
+  --color-pink: var(--color-pink);
+  --color-pink-deep: var(--color-pink-deep);
+  --color-sky: var(--color-sky);
+  --color-sky-deep: var(--color-sky-deep);
+
+  --color-ivory: var(--color-ivory);
+  --color-ink: var(--color-ink);
+
+  --font-heading: var(--font-montserrat);
+  --font-sans: "Times New Roman", Times, Georgia, serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-gold-300);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
