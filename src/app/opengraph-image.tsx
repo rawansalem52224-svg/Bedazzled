@@ -70,8 +70,8 @@ export default async function OpengraphImage() {
             letterSpacing: "-0.02em",
           }}
         >
-          <div>Political art that</div>
-          <div>sparkles on purpose.</div>
+          <div>Youth-made</div>
+          <div>political art.</div>
         </div>
 
         <div
@@ -82,7 +82,7 @@ export default async function OpengraphImage() {
             maxWidth: 760,
           }}
         >
-          Youth-led art for humanitarian and civil rights causes.
+          Raising visibility for humanitarian and civil rights causes.
         </div>
 
         <div
