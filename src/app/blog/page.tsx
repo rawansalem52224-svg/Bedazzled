@@ -4,9 +4,9 @@ import { BlogCategoryFilter } from "@/components/BlogCategoryFilter";
 import { blogPosts } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Stories | Bedazzled",
+  title: "Stories | Bedazzled Youth",
   description:
-    "Impact stories, volunteer spotlights, and updates from Bedazzled.",
+    "Stories and updates from Bedazzled Youth.",
 };
 
 export default function BlogPage() {
@@ -17,16 +17,20 @@ export default function BlogPage() {
           Stories
         </p>
         <h1 className="mt-2 font-heading text-4xl font-bold text-plum-900 sm:text-5xl">
-          Impact, in our own words
+          In our own words
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-plum-900/75">
-          Updates on our grants, our volunteers, and the causes we work
-          alongside.
+          Updates on new pieces, the causes behind them, and what&apos;s next
+          for Bedazzled Youth.
         </p>
       </Reveal>
 
       <div className="mt-10">
-        <BlogCategoryFilter posts={blogPosts} />
+        {blogPosts.length === 0 ? (
+          <p className="text-base text-plum-900/75">First story coming soon.</p>
+        ) : (
+          <BlogCategoryFilter posts={blogPosts} />
+        )}
       </div>
     </div>
   );

@@ -47,6 +47,8 @@ function StarRating() {
 }
 
 export function Testimonials() {
+  if (siteContent.testimonials.length === 0) return null;
+
   return (
     <section className="bg-blush/50 py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">

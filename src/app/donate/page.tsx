@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { HeartHandshake } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { DonateForm } from "@/components/DonateForm";
+import { Button } from "@/components/Button";
 import { siteContent } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Donate | Bedazzled",
+  title: "Donate | Bedazzled Youth",
   description:
-    "Support humanitarian and civil rights causes by donating to Bedazzled.",
+    "Support humanitarian and civil rights causes by supporting Bedazzled Youth.",
 };
 
 export default function DonatePage() {
@@ -28,13 +29,27 @@ export default function DonatePage() {
         </p>
       </Reveal>
 
-      <div className="mt-10 rounded-2xl border border-plum-100 bg-white/60 p-6 sm:p-8">
-        <DonateForm />
-      </div>
+      {siteContent.donatePage.donationsOpen ? (
+        <div className="mt-10 rounded-2xl border border-plum-100 bg-white/60 p-6 sm:p-8">
+          <DonateForm />
+        </div>
+      ) : (
+        <div className="mt-10 rounded-2xl border border-plum-100 bg-white/60 p-6 text-center sm:p-8">
+          <p className="text-base text-plum-900/80">Want to help today?</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-4">
+            <Button href="/volunteer">Volunteer</Button>
+            <Button href={siteContent.contact.instagramUrl} variant="secondary">
+              Follow on Instagram
+            </Button>
+          </div>
+        </div>
+      )}
 
-      <p className="mt-6 text-center text-xs text-plum-900/50">
-        {siteContent.donatePage.legalNote}
-      </p>
+      {siteContent.donatePage.legalNote && (
+        <p className="mt-6 text-center text-xs text-plum-900/50">
+          {siteContent.donatePage.legalNote}
+        </p>
+      )}
     </div>
   );
 }

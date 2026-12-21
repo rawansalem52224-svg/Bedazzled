@@ -54,7 +54,7 @@ export default async function OpengraphImage() {
               letterSpacing: "-0.01em",
             }}
           >
-            Bedazzled
+            Bedazzled Youth
           </div>
         </div>
 
@@ -70,8 +70,8 @@ export default async function OpengraphImage() {
             letterSpacing: "-0.02em",
           }}
         >
-          <div>Stitching awareness,</div>
-          <div>one rhinestone at a time.</div>
+          <div>Political art that</div>
+          <div>sparkles on purpose.</div>
         </div>
 
         <div
@@ -82,7 +82,7 @@ export default async function OpengraphImage() {
             maxWidth: 760,
           }}
         >
-          Handcrafted art donations for humanitarian and civil rights causes.
+          Youth-led art for humanitarian and civil rights causes.
         </div>
 
         <div

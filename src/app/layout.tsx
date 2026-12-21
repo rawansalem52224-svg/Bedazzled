@@ -15,26 +15,26 @@ const montserrat = Montserrat({
 // TODO: replace with the real production domain once this site is deployed —
 // required for social-share previews (Open Graph / Twitter cards) to resolve
 // correctly. Using a placeholder for now so metadata is well-formed.
-const siteUrl = "https://bedazzled.org";
+const siteUrl = "https://bedazzled-five.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Bedazzled | South Riding, VA",
+  title: "Bedazzled Youth | South Riding, VA",
   description:
-    "A nonprofit raising awareness for humanitarian and civil rights causes through handcrafted rhinestone art donations and community advocacy.",
+    "A youth-led project raising awareness for humanitarian and civil rights causes through handcrafted political art and community advocacy.",
   openGraph: {
-    title: "Bedazzled",
+    title: "Bedazzled Youth",
     description:
-      "Stitching awareness, one rhinestone at a time — handcrafted art donations for humanitarian and civil rights causes.",
+      "Youth-led political art raising awareness for humanitarian and civil rights causes.",
     url: siteUrl,
-    siteName: "Bedazzled",
+    siteName: "Bedazzled Youth",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bedazzled",
+    title: "Bedazzled Youth",
     description:
-      "Stitching awareness, one rhinestone at a time — handcrafted art donations for humanitarian and civil rights causes.",
+      "Youth-led political art raising awareness for humanitarian and civil rights causes.",
   },
 };
 

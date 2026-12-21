@@ -30,7 +30,7 @@ export async function generateMetadata({
   const post = await getPost(slug);
   if (!post) return {};
   return {
-    title: `${post.title} | Bedazzled`,
+    title: `${post.title} | Bedazzled Youth`,
     description: post.excerpt,
   };
 }

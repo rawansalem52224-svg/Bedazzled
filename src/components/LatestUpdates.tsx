@@ -47,6 +47,8 @@ export function LatestUpdates() {
           : "[grid-area:stack] translate-x-10 translate-y-20 sm:translate-x-32 hover:translate-y-10",
   }));
 
+  if (latest.length === 0) return null;
+
   return (
     <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
       <Reveal className="text-center">
@@ -54,7 +56,7 @@ export function LatestUpdates() {
           Latest updates
         </p>
         <h2 className="mt-2 font-heading text-3xl font-bold text-plum-900 sm:text-4xl">
-          What&apos;s new at Bedazzled
+          What&apos;s new at Bedazzled Youth
         </h2>
       </Reveal>
 

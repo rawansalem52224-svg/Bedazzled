@@ -2,7 +2,7 @@
 
 export type VolunteerFormState = {
   success: boolean;
-  errors: Partial<Record<"name" | "email" | "interest", string>>;
+  errors: Partial<Record<"name" | "email" | "interest" | "adult", string>>;
   message?: string;
 };
 
@@ -13,6 +13,7 @@ export async function submitVolunteerForm(
   const name = String(formData.get("name") || "").trim();
   const email = String(formData.get("email") || "").trim();
   const interest = String(formData.get("interest") || "").trim();
+  const adult = String(formData.get("adult") || "").trim();
 
   const errors: VolunteerFormState["errors"] = {};
 
@@ -28,6 +29,10 @@ export async function submitVolunteerForm(
 
   if (!interest) {
     errors.interest = "Let us know what you're interested in.";
+  }
+
+  if (adult !== "yes" && adult !== "no") {
+    errors.adult = "Let us know if you're 18 or older.";
   }
 
   if (Object.keys(errors).length > 0) {

@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
         price_data: {
           currency: "usd",
           unit_amount: Math.round(parsedAmount * 100),
-          product_data: { name: "Donation to Bedazzled" },
+          product_data: { name: "Donation to Bedazzled Youth" },
           ...(frequency === "monthly" ? { recurring: { interval: "month" as const } } : {}),
         },
         quantity: 1,

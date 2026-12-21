@@ -7,7 +7,7 @@ import { LatestUpdates } from "@/components/LatestUpdates";
 import { ScallopDivider } from "@/components/ScallopDivider";
 import { Testimonials } from "@/components/Testimonials";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
-import { galleryPieces, events } from "@/lib/data";
+import { galleryPieces, getUpcomingEvents } from "@/lib/data";
 import { siteContent } from "@/lib/content";
 
 const iconMap = { sparkles: Sparkles, heartHandshake: HeartHandshake, users: Users };
@@ -18,7 +18,7 @@ const pillarColors = [
 ];
 
 export default function Home() {
-  const upcomingEvent = events[0];
+  const upcomingEvent = getUpcomingEvents()[0];
 
   return (
     <>
@@ -35,12 +35,12 @@ export default function Home() {
               {siteContent.hero.body}
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <Button href="/donate">
-                Donate now
+              <Button href="/volunteer">
+                Get involved
                 <ArrowRight size={16} aria-hidden="true" />
               </Button>
-              <Button href="/gallery" variant="secondary">
-                View the gallery
+              <Button href="/about" variant="secondary">
+                About us
               </Button>
             </div>
           </Reveal>
@@ -118,6 +118,7 @@ export default function Home() {
         </Stagger>
       </section>
 
+      {galleryPieces.length > 0 && (
       <section className="relative bg-sky/40 py-20">
         <ScallopDivider color="var(--color-sky)" flip />
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -146,9 +147,11 @@ export default function Home() {
         </div>
         <ScallopDivider color="var(--color-ivory)" />
       </section>
+      )}
 
       <Testimonials />
 
+      {upcomingEvent && (
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <Reveal className="relative overflow-hidden rounded-[2rem] bg-pink-deep p-10 text-ivory sm:p-14">
           <Sparkles
@@ -180,6 +183,7 @@ export default function Home() {
           </div>
         </Reveal>
       </section>
+      )}
 
       <InstagramTeaser />
     </>

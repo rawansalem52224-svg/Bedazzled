@@ -18,29 +18,32 @@
  */
 
 export const siteContent = {
-  // Organization name, shown in the nav bar and footer.
-  orgName: "Bedazzled",
+  // Organization name, shown in the nav bar, footer and browser tabs.
+  orgName: "Bedazzled Youth",
 
   // Contact details, shown in the footer.
+  // Leave email as "" to hide it until the new Gmail address is ready.
   contact: {
-    email: "hello@bedazzledforchange.org",
+    email: "",
     instagramHandle: "@shop.bedazzled.co",
     instagramUrl: "https://www.instagram.com/shop.bedazzled.co",
     location: "South Riding, Virginia",
   },
 
   // The big section at the top of the homepage.
+  // "headline" is the tagline. Swap in any option you like.
   hero: {
     eyebrow: "South Riding, Virginia",
-    headline: "Stitching awareness, one rhinestone at a time",
-    body: "Bedazzled is a nonprofit raising visibility for humanitarian and civil rights causes through handcrafted art donations and community advocacy.",
+    headline: "Political art that sparkles on purpose.",
+    body: "Bedazzled Youth is a youth-led project raising visibility for humanitarian and civil rights causes through handcrafted art donations and community advocacy.",
   },
 
   // The three numbers shown in the blue band on the homepage.
+  // Only use numbers you can back up.
   stats: [
-    { label: "Art pieces donated", value: "120+" },
-    { label: "Raised for partner nonprofits", value: "$85k" },
-    { label: "Active volunteer artists", value: "40" },
+    { label: "Original pieces donated", value: "3" },
+    { label: "People following the work", value: "500+" },
+    { label: "Year founded", value: "2024" },
   ],
 
   // The three "Art with a purpose" cards on the homepage.
@@ -48,72 +51,71 @@ export const siteContent = {
   pillars: [
     {
       icon: "sparkles",
-      title: "Handcrafted advocacy",
-      body: "Every rhinestone is placed by hand. Each finished piece is auctioned or sold, with proceeds funding partner organizations.",
+      title: "Art that says something",
+      body: "Each piece is political art, embellished by hand with rhinestones, made to draw people toward an issue they might otherwise scroll past.",
     },
     {
       icon: "heartHandshake",
-      title: "Community-first",
-      body: "We work directly with grassroots organizations addressing civil rights and humanitarian needs in our region and beyond.",
+      title: "Awareness first",
+      body: "The goal is to start conversations about humanitarian and civil rights causes, in our community and beyond.",
     },
     {
       icon: "users",
-      title: "Open to everyone",
-      body: "No experience required. Our volunteer program teaches the craft while building a community around shared causes.",
+      title: "Built to grow",
+      body: "Bedazzled Youth is working toward official nonprofit status so it can support causes directly.",
     },
   ],
 
-  // The quote cards in the "Voices behind the work" section.
-  testimonials: [
-    {
-      name: "Maria G.",
-      role: "Volunteer artist",
-      quote:
-        "I joined with zero experience and left my first workshop with a piece I was proud of. This community made me feel like an artist.",
-      initials: "MG",
-    },
-    {
-      name: "Jordan R.",
-      role: "Monthly donor",
-      quote:
-        "Knowing exactly which organizations my donation supports, every month, is what keeps me giving. Transparent and genuinely impactful.",
-      initials: "JR",
-    },
-    {
-      name: "Aisha K.",
-      role: "Gala attendee",
-      quote:
-        "The Sparkle for Solidarity Gala was unlike any fundraiser I've been to. The art auction alone told a story words couldn't.",
-      initials: "AK",
-    },
-  ],
+  // Quote cards in the "Voices behind the work" section.
+  // The section stays hidden until at least one REAL quote is added here,
+  // used with that person's written permission.
+  testimonials: [] as {
+    name: string;
+    role: string;
+    quote: string;
+    initials: string;
+  }[],
 
   // The scrolling text strip at the very top of every page.
   tickerMessages: [
-    "120+ art pieces donated",
-    "Volunteer applications open",
-    "Sparkle for Solidarity Gala — September 12",
-    "Every rhinestone funds real change",
+    "Youth-led political art",
+    "Based in South Riding, Virginia",
+    "Volunteer sign-ups open",
+    "Follow along on Instagram",
   ],
 
   // Text on the Donate page.
+  // Keep donationsOpen false until Bedazzled Youth is a registered nonprofit
+  // with its own bank account. When it is true, the donation form shows.
   donatePage: {
-    headline: "Support the mission",
-    body: "Every donation funds partner organizations working on humanitarian and civil rights causes.",
-    legalNote:
-      "Bedazzled is a 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law.",
+    donationsOpen: false,
+    headline: "Donations open soon",
+    body: "Bedazzled Youth is not yet a registered nonprofit, so we aren't accepting donations right now. Once we are, you'll be able to give here.",
+    legalNote: "",
   },
 
   // Text on the Volunteer page.
   volunteerPage: {
     headline: "Join us",
-    body: "No experience required. We'll teach you the craft, and you'll join a community building awareness for causes that matter.",
+    body: "Bedazzled Youth is rebuilding, and we're looking for students who care about art and humanitarian causes. No experience needed.",
+    minorsNote:
+      "Volunteers under 18 need a parent or guardian's permission. We'll email them a short form after you sign up.",
+  },
+
+  // Text on the About page.
+  aboutPage: {
+    headline: "About Bedazzled Youth",
+    paragraphs: [
+      "Bedazzled Youth makes political art, embellished by hand with rhinestones, to raise awareness of humanitarian and civil rights causes. Some pieces are donated to support the causes they're about.",
+      "Bedazzled Youth was founded in 2024 by Rawan, a 16-year-old junior at Freedom High School in South Riding, Virginia. So far, three original pieces have been donated.",
+      "Today, Bedazzled Youth is working toward becoming a registered nonprofit.",
+    ],
   },
 
   // Text in the site footer.
   footer: {
     tagline:
-      "Raising awareness for humanitarian and civil rights causes through handcrafted rhinestone art and community advocacy.",
-    copyrightNote: "A 501(c)(3) nonprofit organization.",
+      "Youth-led political art raising awareness for humanitarian and civil rights causes.",
+    copyrightNote: "",
   },
 };

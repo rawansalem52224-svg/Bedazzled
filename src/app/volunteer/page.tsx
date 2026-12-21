@@ -4,9 +4,9 @@ import { VolunteerForm } from "@/components/VolunteerForm";
 import { siteContent } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Volunteer | Bedazzled",
+  title: "Volunteer | Bedazzled Youth",
   description:
-    "Sign up to volunteer with Bedazzled in South Riding, Virginia. No experience required.",
+    "Sign up to volunteer with Bedazzled Youth in South Riding, Virginia. No experience needed.",
 };
 
 export default function VolunteerPage() {
@@ -21,6 +21,9 @@ export default function VolunteerPage() {
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-plum-900/75">
           {siteContent.volunteerPage.body}
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-plum-900/65">
+          {siteContent.volunteerPage.minorsNote}
         </p>
       </Reveal>
 

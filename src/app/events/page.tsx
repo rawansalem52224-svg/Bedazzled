@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { Calendar, MapPin } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
-import { events } from "@/lib/data";
+import { getUpcomingEvents } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Events | Bedazzled",
+  title: "Events | Bedazzled Youth",
   description:
-    "Upcoming fundraisers, workshops, and advocacy events from Bedazzled in South Riding, Virginia.",
+    "Upcoming workshops, art showings, and awareness events from Bedazzled Youth in South Riding, Virginia.",
 };
 
 const categoryStyles: Record<string, string> = {
   Fundraiser: "bg-gold-300/40 text-gold-700",
   Workshop: "bg-sky/50 text-sky-deep",
   Advocacy: "bg-berry-400/20 text-berry-600",
+  "Art showing": "bg-pink/50 text-pink-deep",
 };
 
 function formatDate(dateStr: string) {
@@ -25,6 +26,8 @@ function formatDate(dateStr: string) {
 }
 
 export default function EventsPage() {
+  const events = getUpcomingEvents();
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20">
       <Reveal className="max-w-2xl">
@@ -35,10 +38,26 @@ export default function EventsPage() {
           Upcoming events
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-plum-900/75">
-          Join us for fundraisers, workshops, and advocacy events across South
-          Riding and beyond.
+          Workshops, art showings, and awareness events in South Riding and
+          beyond.
         </p>
       </Reveal>
+
+      {events.length === 0 && (
+        <Reveal className="mt-12 rounded-xl border border-plum-100 bg-white/60 p-6">
+          <h2 className="font-heading text-xl font-semibold text-plum-900">
+            Nothing on the calendar yet
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-plum-900/75">
+            We&apos;re planning workshops, art showings and awareness events in
+            South Riding. Follow us on Instagram to hear first, or{" "}
+            <a href="/volunteer" className="font-medium text-berry-600 underline">
+              sign up to volunteer
+            </a>
+            .
+          </p>
+        </Reveal>
+      )}
 
       <Stagger className="mt-12 flex flex-col gap-5">
         {events.map((event) => (

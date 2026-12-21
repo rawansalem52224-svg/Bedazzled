@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { galleryPieces, blogPosts } from "@/lib/data";
 
-const siteUrl = "https://bedazzled.org";
+const siteUrl = "https://bedazzled-five.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
+    "/about",
     "/gallery",
     "/events",
     "/blog",
