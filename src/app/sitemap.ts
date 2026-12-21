@@ -1,9 +1,13 @@
 import type { MetadataRoute } from "next";
-import { galleryPieces, blogPosts } from "@/lib/data";
+import { galleryPieces } from "@/lib/data";
+import { getPublishedPosts } from "@/lib/posts";
 
 const siteUrl = "https://bedazzled-five.vercel.app";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const blogPosts = await getPublishedPosts();
   const staticRoutes = [
     "",
     "/about",
@@ -11,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/events",
     "/blog",
     "/volunteer",
+    "/write-for-us",
     "/donate",
   ].map((path) => ({
     url: `${siteUrl}${path}`,

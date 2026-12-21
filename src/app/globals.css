@@ -114,3 +114,62 @@ body {
     animation: none;
   }
 }
+
+/* Story text, used on story pages and inside the post editor. */
+.prose-story {
+  color: var(--color-plum-900);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.prose-story p {
+  margin-bottom: 1.25em;
+}
+.prose-story h2 {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+  line-height: 1.25;
+}
+.prose-story h3 {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 1.75em;
+  margin-bottom: 0.5em;
+}
+.prose-story a {
+  color: var(--color-berry-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-story ul {
+  list-style: disc;
+  margin: 0 0 1.25em 1.25em;
+}
+.prose-story ol {
+  list-style: decimal;
+  margin: 0 0 1.25em 1.25em;
+}
+.prose-story li {
+  margin-bottom: 0.4em;
+}
+.prose-story blockquote {
+  font-style: italic;
+  font-size: 1.2rem;
+  border-left: 3px solid var(--color-berry-600);
+  padding-left: 1em;
+  margin: 1.75em 0;
+}
+.prose-story code {
+  background: var(--color-plum-50);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.prose-story hr {
+  border: none;
+  border-top: 1px solid var(--color-plum-100);
+  margin: 2.5em 0;
+}

@@ -38,6 +38,12 @@ export function Footer() {
           <Link href="/volunteer" className={footerLinkClass}>
             Volunteer
           </Link>
+          <Link href="/write-for-us" className={footerLinkClass}>
+            Write for us
+          </Link>
+          <Link href="/login" className={footerLinkClass}>
+            Team sign-in
+          </Link>
           {siteContent.donatePage.donationsOpen && (
             <Link href="/donate" className={footerLinkClass}>
               Donate

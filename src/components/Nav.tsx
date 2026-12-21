@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/Button";
 import { siteContent } from "@/lib/content";
+import { AccountLinks } from "@/components/AccountLinks";
 
 const links = [
   { href: "/about", label: "About" },
@@ -53,6 +54,7 @@ export function Nav() {
               </Link>
             );
           })}
+          <AccountLinks className="flex items-center gap-5 border-l border-plum-100 pl-6" />
           {siteContent.donatePage.donationsOpen && (
             <Button href="/donate" variant="primary" className="px-5 py-2">
               Donate
@@ -84,6 +86,10 @@ export function Nav() {
                 {link.label}
               </Link>
             ))}
+            <AccountLinks
+              className="mt-2 flex items-center gap-5 border-t border-plum-100 px-3 pt-4"
+              onNavigate={() => setOpen(false)}
+            />
             {siteContent.donatePage.donationsOpen && (
               <Button href="/donate" variant="primary" className="mt-2">
                 Donate

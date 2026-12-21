@@ -21,7 +21,7 @@ const categoryStyles: Record<BlogCategory, string> = {
   Impact: "bg-sky text-sky-deep",
   Community: "bg-pink text-pink-deep",
   Advocacy: "bg-plum-100 text-plum-700",
-  "Behind the Craft": "bg-gold-300 text-gold-700",
+  "Behind the Art": "bg-gold-300 text-gold-700",
 };
 
 export function BlogCategoryFilter({ posts }: { posts: BlogPost[] }) {

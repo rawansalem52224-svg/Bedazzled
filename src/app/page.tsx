@@ -9,6 +9,9 @@ import { Testimonials } from "@/components/Testimonials";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { galleryPieces, getUpcomingEvents } from "@/lib/data";
 import { siteContent } from "@/lib/content";
+import { getPublishedPosts } from "@/lib/posts";
+
+export const revalidate = 300;
 
 const iconMap = { sparkles: Sparkles, heartHandshake: HeartHandshake, users: Users };
 const pillarColors = [
@@ -17,8 +20,9 @@ const pillarColors = [
   { bg: "bg-sky", fg: "text-sky-deep", ring: "hover:border-sky-deep/40" },
 ];
 
-export default function Home() {
+export default async function Home() {
   const upcomingEvent = getUpcomingEvents()[0];
+  const posts = await getPublishedPosts();
 
   return (
     <>
@@ -74,7 +78,7 @@ export default function Home() {
         </Stagger>
       </section>
 
-      <LatestUpdates />
+      <LatestUpdates posts={posts} />
 
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <Reveal className="max-w-2xl text-center sm:mx-auto">
