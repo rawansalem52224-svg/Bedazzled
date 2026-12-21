@@ -24,7 +24,7 @@ export const siteContent = {
   // Contact details, shown in the footer.
   // Leave email as "" to hide it until the new Gmail address is ready.
   contact: {
-    email: "",
+    email: "bedazzledyouth.org@gmail.com",
     instagramHandle: "@shop.bedazzled.co",
     instagramUrl: "https://www.instagram.com/shop.bedazzled.co",
     location: "South Riding, Virginia",
