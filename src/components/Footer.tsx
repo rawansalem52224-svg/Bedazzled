@@ -23,6 +23,9 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-2 text-sm">
+          <Link href="/about" className={footerLinkClass}>
+            About
+          </Link>
           <Link href="/gallery" className={footerLinkClass}>
             Gallery
           </Link>
@@ -35,9 +38,11 @@ export function Footer() {
           <Link href="/volunteer" className={footerLinkClass}>
             Volunteer
           </Link>
-          <Link href="/donate" className={footerLinkClass}>
-            Donate
-          </Link>
+          {siteContent.donatePage.donationsOpen && (
+            <Link href="/donate" className={footerLinkClass}>
+              Donate
+            </Link>
+          )}
         </nav>
 
         <div className="text-sm text-ivory/80">
@@ -45,6 +50,7 @@ export function Footer() {
             <MapPin size={16} aria-hidden="true" className="text-gold-300" />
             {siteContent.contact.location}
           </p>
+          {siteContent.contact.email && (
           <a
             href={`mailto:${siteContent.contact.email}`}
             className="mt-2 flex items-center gap-2 hover:text-gold-300 cursor-pointer"
@@ -52,6 +58,7 @@ export function Footer() {
             <Mail size={16} aria-hidden="true" className="text-gold-300" />
             {siteContent.contact.email}
           </a>
+          )}
           <a
             href={siteContent.contact.instagramUrl}
             target="_blank"
@@ -65,7 +72,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-ivory/10 px-4 py-5 text-center text-xs text-ivory/50 sm:px-6">
-        © {new Date().getFullYear()} {siteContent.orgName}. {siteContent.footer.copyrightNote}
+        © {new Date().getFullYear()} {siteContent.orgName}.{siteContent.footer.copyrightNote ? ` ${siteContent.footer.copyrightNote}` : ""}
       </div>
     </footer>
   );

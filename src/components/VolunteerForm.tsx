@@ -59,7 +59,7 @@ export function VolunteerForm() {
           ref={state.errors.name ? (firstErrorRef as React.RefObject<HTMLInputElement>) : undefined}
           aria-invalid={!!state.errors.name}
           aria-describedby={state.errors.name ? "name-error" : undefined}
-          placeholder="Jordan Ramirez"
+          placeholder="Your name"
           className="mt-1.5 h-11 w-full rounded-md border border-plum-100 bg-white px-3 text-sm text-plum-900 outline-none transition-colors focus:border-berry-600 focus:ring-2 focus:ring-berry-600/20"
         />
         {state.errors.name && (
@@ -85,7 +85,7 @@ export function VolunteerForm() {
           }
           aria-invalid={!!state.errors.email}
           aria-describedby={state.errors.email ? "email-error" : undefined}
-          placeholder="name@company.com"
+          placeholder="you@example.com"
           className="mt-1.5 h-11 w-full rounded-md border border-plum-100 bg-white px-3 text-sm text-plum-900 outline-none transition-colors focus:border-berry-600 focus:ring-2 focus:ring-berry-600/20"
         />
         {state.errors.email && (
@@ -115,10 +115,10 @@ export function VolunteerForm() {
           <option value="" disabled>
             Select an option
           </option>
-          <option value="rhinestone-workshop">Rhinestone art workshops</option>
-          <option value="event-support">Event support</option>
-          <option value="advocacy">Advocacy and outreach</option>
-          <option value="admin">Admin and operations</option>
+          <option value="art-making">Art making</option>
+          <option value="event-help">Event help</option>
+          <option value="social-media">Social media and photos</option>
+          <option value="outreach">Outreach to partner organizations</option>
         </select>
         {state.errors.interest && (
           <p id="interest-error" role="alert" className="mt-1.5 text-sm text-berry-600">
@@ -126,6 +126,27 @@ export function VolunteerForm() {
           </p>
         )}
       </div>
+
+      <fieldset>
+        <legend className="block text-sm font-medium text-plum-900">
+          Are you 18 or older? <span aria-hidden="true" className="text-berry-600">*</span>
+        </legend>
+        <div className="mt-2 flex gap-6">
+          <label className="flex items-center gap-2 text-sm text-plum-900">
+            <input type="radio" name="adult" value="yes" className="h-4 w-4 accent-berry-600" />
+            Yes
+          </label>
+          <label className="flex items-center gap-2 text-sm text-plum-900">
+            <input type="radio" name="adult" value="no" className="h-4 w-4 accent-berry-600" />
+            No, I&apos;m under 18
+          </label>
+        </div>
+        {state.errors.adult && (
+          <p id="adult-error" role="alert" className="mt-1.5 text-sm text-berry-600">
+            {state.errors.adult}
+          </p>
+        )}
+      </fieldset>
 
       <div>
         <label htmlFor="notes" className="block text-sm font-medium text-plum-900">

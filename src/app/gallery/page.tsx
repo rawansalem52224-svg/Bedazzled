@@ -5,9 +5,9 @@ import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { galleryPieces } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Gallery | Bedazzled",
+  title: "Gallery | Bedazzled Youth",
   description:
-    "A showcase of handcrafted rhinestone art donations, each supporting a partner humanitarian or civil rights organization.",
+    "Handcrafted, rhinestone-embellished political art raising awareness of humanitarian and civil rights causes.",
 };
 
 export default function GalleryPage() {
@@ -22,16 +22,21 @@ export default function GalleryPage() {
             Art with a cause
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-plum-900/75">
-            Every piece here is bedazzled by hand and auctioned or sold to
-            directly fund partner organizations working on humanitarian and
-            civil rights issues.
+            Every piece is political art, bedazzled by hand. Each one is about
+            a cause worth paying attention to.
           </p>
         </Reveal>
       </div>
 
-      <GalleryScrollShowcase />
+      {galleryPieces.length > 0 && <GalleryScrollShowcase />}
 
-      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20">
+      <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20">
+        {galleryPieces.length === 0 && (
+          <p className="max-w-2xl text-base leading-relaxed text-plum-900/75">
+            New photos of the work are on the way. In the meantime, see the
+            latest pieces on Instagram.
+          </p>
+        )}
         <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {galleryPieces.map((piece) => (
             <StaggerItem key={piece.slug}>

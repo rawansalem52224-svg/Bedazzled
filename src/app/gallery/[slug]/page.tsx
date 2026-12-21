@@ -23,7 +23,7 @@ export async function generateMetadata({
   const piece = await getPiece(slug);
   if (!piece) return {};
   return {
-    title: `${piece.title} | Bedazzled`,
+    title: `${piece.title} | Bedazzled Youth`,
     description: piece.description,
   };
 }
@@ -67,7 +67,7 @@ export default async function GalleryPiecePage({
             {piece.description}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Button href="/donate">Support this cause</Button>
+            <Button href="/volunteer">Get involved</Button>
             <Button href="/gallery" variant="secondary">
               View more pieces
             </Button>

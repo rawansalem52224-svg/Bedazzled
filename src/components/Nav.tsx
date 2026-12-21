@@ -9,6 +9,7 @@ import { Button } from "@/components/Button";
 import { siteContent } from "@/lib/content";
 
 const links = [
+  { href: "/about", label: "About" },
   { href: "/gallery", label: "Gallery" },
   { href: "/events", label: "Events" },
   { href: "/blog", label: "Stories" },
@@ -52,9 +53,11 @@ export function Nav() {
               </Link>
             );
           })}
-          <Button href="/donate" variant="primary" className="px-5 py-2">
-            Donate
-          </Button>
+          {siteContent.donatePage.donationsOpen && (
+            <Button href="/donate" variant="primary" className="px-5 py-2">
+              Donate
+            </Button>
+          )}
         </div>
 
         <button
@@ -81,9 +84,11 @@ export function Nav() {
                 {link.label}
               </Link>
             ))}
-            <Button href="/donate" variant="primary" className="mt-2">
-              Donate
-            </Button>
+            {siteContent.donatePage.donationsOpen && (
+              <Button href="/donate" variant="primary" className="mt-2">
+                Donate
+              </Button>
+            )}
           </div>
         </div>
       )}
