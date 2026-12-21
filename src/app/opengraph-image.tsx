@@ -70,8 +70,8 @@ export default async function OpengraphImage() {
             letterSpacing: "-0.02em",
           }}
         >
-          <div>Handcrafted art donations</div>
-          <div>and community advocacy.</div>
+          <div>Youth-made</div>
+          <div>political art.</div>
         </div>
 
         <div

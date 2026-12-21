@@ -34,7 +34,7 @@ export const siteContent = {
   // "headline" is the tagline. Swap in any option you like.
   hero: {
     eyebrow: "South Riding, Virginia",
-    headline: "Bedazzled Youth",
+    headline: "Youth-made political art.",
     body: "Bedazzled Youth is a youth-led project raising visibility for humanitarian and civil rights causes through handcrafted art donations and community advocacy.",
   },
 
