@@ -27,27 +27,32 @@ export type BlogCategory =
   | "Impact"
   | "Community"
   | "Advocacy"
-  | "Behind the Craft";
+  | "Behind the Art";
 
 export const blogCategories: BlogCategory[] = [
   "Our Story",
   "Impact",
   "Community",
   "Advocacy",
-  "Behind the Craft",
+  "Behind the Art",
 ];
 
+export function isBlogCategory(value: string): value is BlogCategory {
+  return (blogCategories as string[]).includes(value);
+}
+
+/** A published story, as shown on the Stories pages. Posts are written in the dashboard. */
 export type BlogPost = {
   slug: string;
   title: string;
   date: string;
   excerpt: string;
-  content: string[];
+  /** Sanitized HTML. */
+  content: string;
   category: BlogCategory;
+  authorName: string;
+  coverImage: string | null;
 };
-
-// Add one entry per REAL story. Leave empty to show the "first story coming soon" message.
-export const blogPosts: BlogPost[] = [];
 
 /** Events dated today or later, soonest first. */
 export function getUpcomingEvents(today: Date = new Date()): EventItem[] {

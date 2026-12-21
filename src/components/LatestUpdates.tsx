@@ -1,14 +1,14 @@
 import { Gem, Megaphone, Sparkles, TrendingUp, Users } from "lucide-react";
 import DisplayCards from "@/components/ui/display-cards";
 import { Reveal } from "@/components/Reveal";
-import { blogPosts, type BlogCategory } from "@/lib/data";
+import type { BlogCategory, BlogPost } from "@/lib/data";
 
 const categoryIcon: Record<BlogCategory, React.ReactNode> = {
   "Our Story": <Sparkles className="size-4 text-berry-600" />,
   Impact: <TrendingUp className="size-4 text-sky-deep" />,
   Community: <Users className="size-4 text-pink-deep" />,
   Advocacy: <Megaphone className="size-4 text-plum-700" />,
-  "Behind the Craft": <Gem className="size-4 text-gold-700" />,
+  "Behind the Art": <Gem className="size-4 text-gold-700" />,
 };
 
 const categoryColor: Record<BlogCategory, string> = {
@@ -16,7 +16,7 @@ const categoryColor: Record<BlogCategory, string> = {
   Impact: "text-sky-deep",
   Community: "text-pink-deep",
   Advocacy: "text-plum-700",
-  "Behind the Craft": "text-gold-700",
+  "Behind the Art": "text-gold-700",
 };
 
 function formatDate(dateStr: string) {
@@ -27,8 +27,8 @@ function formatDate(dateStr: string) {
   });
 }
 
-export function LatestUpdates() {
-  const latest = [...blogPosts]
+export function LatestUpdates({ posts }: { posts: BlogPost[] }) {
+  const latest = [...posts]
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 3);
 

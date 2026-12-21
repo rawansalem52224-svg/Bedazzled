@@ -3,15 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { blogPosts } from "@/lib/data";
+import { getPublishedPostBySlug } from "@/lib/posts";
+import { sanitizePostHtml } from "@/lib/sanitize";
 
-export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
-}
-
-async function getPost(slug: string) {
-  return blogPosts.find((p) => p.slug === slug);
-}
+export const revalidate = 300;
 
 function formatDate(dateStr: string) {
   return new Date(`${dateStr}T00:00:00`).toLocaleDateString("en-US", {
@@ -21,31 +16,17 @@ function formatDate(dateStr: string) {
   });
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPost(slug);
+  const post = await getPublishedPostBySlug(slug);
   if (!post) return {};
-  return {
-    title: `${post.title} | Bedazzled Youth`,
-    description: post.excerpt,
-  };
+  return { title: `${post.title} | Bedazzled Youth`, description: post.excerpt };
 }
 
-export default async function BlogPostPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = await getPost(slug);
-
-  if (!post) {
-    notFound();
-  }
+  const post = await getPublishedPostBySlug(slug);
+  if (!post) notFound();
 
   return (
     <article className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-20">
@@ -61,16 +42,16 @@ export default async function BlogPostPage({
         <p className="text-xs font-medium uppercase tracking-widest text-gold-700">
           {post.category} · {formatDate(post.date)}
         </p>
-        <h1 className="mt-2 font-heading text-3xl font-semibold text-plum-900 sm:text-4xl">
-          {post.title}
-        </h1>
-        <div className="mt-6 flex flex-col gap-4">
-          {post.content.map((paragraph, i) => (
-            <p key={i} className="text-base leading-relaxed text-plum-900/80">
-              {paragraph}
-            </p>
-          ))}
-        </div>
+        <h1 className="mt-2 font-heading text-3xl font-semibold text-plum-900 sm:text-4xl">{post.title}</h1>
+        {post.authorName && <p className="mt-3 text-sm text-plum-900/70">By {post.authorName}</p>}
+        {post.coverImage && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={post.coverImage} alt="" className="mt-8 w-full rounded-2xl object-cover" />
+        )}
+        <div
+          className="prose-story mt-8"
+          dangerouslySetInnerHTML={{ __html: sanitizePostHtml(post.content) }}
+        />
       </Reveal>
     </article>
   );
