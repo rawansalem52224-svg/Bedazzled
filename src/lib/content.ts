@@ -100,6 +100,9 @@ export const siteContent = {
     body: "Bedazzled Youth is rebuilding, and we're looking for students who care about art and humanitarian causes. No experience needed.",
     minorsNote:
       "Volunteers under 18 need a parent or guardian's permission. We'll email them a short form after you sign up.",
+    // The Google Form volunteers fill out. Answers go to the Bedazzled Youth Google account.
+    googleFormUrl:
+      "https://docs.google.com/forms/d/e/1FAIpQLSePQ3DL1vipCywizpOo2LXvYdhgLFOvm6ndDiuqSVswc2DoOQ/viewform",
   },
 
   // Text on the About page.
