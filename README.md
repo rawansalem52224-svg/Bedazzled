@@ -49,6 +49,7 @@ normally and these pages say applications open soon.
 - Only an admin can change anyone's role. The database refuses any attempt by a signed-in user
   to promote themselves (see `protect_profile_role` in the schema).
 - Volunteers can apply without an account; blog writers must sign in so approval can grant access.
+- The Volunteer page shows the on-site form once the Supabase env vars are set. Until then it falls back to the Google Form.
 - Post text is cleaned on the server before it's saved and again before it's shown, so a writer
   can't add scripts to the site.
 
